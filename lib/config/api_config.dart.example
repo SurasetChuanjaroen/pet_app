@@ -1,0 +1,228 @@
+/// API Configuration
+/// 
+/// ไฟล์นี้ใช้สำหรับเก็บ API Keys และ configuration
+/// 
+/// ⚠️ IMPORTANT: ห้าม commit ไฟล์นี้ลง Git!
+/// เพิ่ม lib/config/api_config.dart ใน .gitignore
+///
+/// วิธีใช้งาน:
+/// 1. Copy ไฟล์นี้เป็น api_config.dart
+/// 2. ใส่ API Keys จริงของคุณ
+/// 3. ตรวจสอบว่าไฟล์อยู่ใน .gitignore
+
+class ApiConfig {
+  // ========================
+  // Google Maps & Places API
+  // ========================
+  
+  /// Google Maps API Key
+  /// ขอได้จาก: https://console.cloud.google.com/
+  /// ต้องเปิดใช้งาน:
+  /// - Maps SDK for Android
+  /// - Maps SDK for iOS
+  /// - Places API
+  /// - Geocoding API (optional)
+  static const String googleMapsApiKey = 'YOUR_GOOGLE_MAPS_API_KEY_HERE';
+  
+  /// Google Places API Key (ใช้ตัวเดียวกับ Maps ได้)
+  static const String googlePlacesApiKey = 'YOUR_GOOGLE_PLACES_API_KEY_HERE';
+  
+  // ========================
+  // Backend API
+  // ========================
+  
+  /// Base URL ของ Backend API ของคุณเอง
+  /// ตัวอย่าง: 'https://api.petfriendly.com/v1'
+  static const String backendBaseUrl = 'YOUR_BACKEND_API_URL_HERE';
+  
+  /// API Key สำหรับ Backend (ถ้ามี)
+  static const String backendApiKey = 'YOUR_BACKEND_API_KEY_HERE';
+  
+  // ========================
+  // Facebook API
+  // ========================
+  
+  /// Facebook App ID
+  /// ขอได้จาก: https://developers.facebook.com/
+  static const String facebookAppId = 'YOUR_FACEBOOK_APP_ID';
+  
+  /// Facebook App Secret
+  static const String facebookAppSecret = 'YOUR_FACEBOOK_APP_SECRET';
+  
+  /// Facebook Access Token (สำหรับ Graph API)
+  static const String facebookAccessToken = 'YOUR_FACEBOOK_ACCESS_TOKEN';
+  
+  // ========================
+  // Instagram API
+  // ========================
+  
+  /// Instagram Access Token
+  /// ขอได้จาก: https://developers.facebook.com/docs/instagram-basic-display-api
+  static const String instagramAccessToken = 'YOUR_INSTAGRAM_ACCESS_TOKEN';
+  
+  /// Instagram App ID
+  static const String instagramAppId = 'YOUR_INSTAGRAM_APP_ID';
+  
+  // ========================
+  // Firebase (Optional)
+  // ========================
+  
+  /// Firebase Web API Key
+  /// หาได้จาก Firebase Console > Project Settings
+  static const String firebaseApiKey = 'YOUR_FIREBASE_API_KEY';
+  
+  /// Firebase Project ID
+  static const String firebaseProjectId = 'YOUR_FIREBASE_PROJECT_ID';
+  
+  /// Firebase Messaging Sender ID
+  static const String firebaseMessagingSenderId = 'YOUR_FIREBASE_MESSAGING_SENDER_ID';
+  
+  /// Firebase App ID
+  static const String firebaseAppId = 'YOUR_FIREBASE_APP_ID';
+  
+  // ========================
+  // Other APIs (Optional)
+  // ========================
+  
+  /// Cloudinary (สำหรับอัพโหลดรูป)
+  static const String cloudinaryCloudName = 'YOUR_CLOUDINARY_CLOUD_NAME';
+  static const String cloudinaryApiKey = 'YOUR_CLOUDINARY_API_KEY';
+  static const String cloudinaryApiSecret = 'YOUR_CLOUDINARY_API_SECRET';
+  
+  /// Sentry (สำหรับ Error Tracking)
+  static const String sentryDsn = 'YOUR_SENTRY_DSN';
+  
+  /// Google Analytics
+  static const String googleAnalyticsTrackingId = 'YOUR_GA_TRACKING_ID';
+  
+  // ========================
+  // API Endpoints
+  // ========================
+  
+  /// Google Places API Endpoints
+  static const String placesNearbySearch = 
+      'https://maps.googleapis.com/maps/api/place/nearbysearch/json';
+  static const String placesDetails = 
+      'https://maps.googleapis.com/maps/api/place/details/json';
+  static const String placesPhoto = 
+      'https://maps.googleapis.com/maps/api/place/photo';
+  static const String placesAutocomplete = 
+      'https://maps.googleapis.com/maps/api/place/autocomplete/json';
+  
+  /// Geocoding API
+  static const String geocodingApi = 
+      'https://maps.googleapis.com/maps/api/geocode/json';
+  
+  /// Facebook Graph API
+  static const String facebookGraphApi = 'https://graph.facebook.com/v18.0';
+  
+  /// Instagram Basic Display API
+  static const String instagramApi = 'https://graph.instagram.com';
+  
+  // ========================
+  // Configuration Helpers
+  // ========================
+  
+  /// ตรวจสอบว่าตั้งค่า API Keys ครบแล้วหรือยัง
+  static bool get isConfigured {
+    return googleMapsApiKey != 'YOUR_GOOGLE_MAPS_API_KEY_HERE' &&
+           googleMapsApiKey.isNotEmpty;
+  }
+  
+  /// ดึง Google Places URL พร้อม API Key
+  static String getPlacesUrl(String endpoint) {
+    return '$endpoint?key=$googlePlacesApiKey';
+  }
+  
+  /// ดึง Google Maps Photo URL
+  static String getPhotoUrl(String photoReference, {int maxWidth = 400}) {
+    return '$placesPhoto?maxwidth=$maxWidth&photo_reference=$photoReference&key=$googleMapsApiKey';
+  }
+  
+  /// ดึง Facebook Page URL
+  static String getFacebookPageUrl(String pageId) {
+    return '$facebookGraphApi/$pageId?access_token=$facebookAccessToken&fields=id,name,about,location,phone,website,cover,picture,posts{message,created_time,full_picture}';
+  }
+  
+  /// ดึง Instagram Profile URL
+  static String getInstagramProfileUrl(String userId) {
+    return '$instagramApi/$userId?fields=id,username,media_count,media{caption,media_url,timestamp}&access_token=$instagramAccessToken';
+  }
+  
+  // ========================
+  // Environment Detection
+  // ========================
+  
+  /// ตรวจสอบว่าอยู่ใน Development mode หรือไม่
+  static bool get isDevelopment {
+    return backendBaseUrl.contains('localhost') || 
+           backendBaseUrl.contains('127.0.0.1') ||
+           backendBaseUrl.contains('dev');
+  }
+  
+  /// ตรวจสอบว่าอยู่ใน Production mode หรือไม่
+  static bool get isProduction => !isDevelopment;
+  
+  // ========================
+  // Request Headers
+  // ========================
+  
+  /// Headers สำหรับ Backend API
+  static Map<String, String> get backendHeaders => {
+    'Content-Type': 'application/json',
+    'Accept': 'application/json',
+    if (backendApiKey.isNotEmpty) 'Authorization': 'Bearer $backendApiKey',
+  };
+  
+  /// Headers สำหรับ Google Places API
+  static Map<String, String> get googleHeaders => {
+    'Content-Type': 'application/json',
+  };
+  
+  // ========================
+  // Timeouts
+  // ========================
+  
+  static const Duration connectTimeout = Duration(seconds: 30);
+  static const Duration receiveTimeout = Duration(seconds: 30);
+  static const Duration sendTimeout = Duration(seconds: 30);
+}
+
+// ========================
+// Environment-specific Config
+// ========================
+
+/// Development Configuration
+class DevConfig extends ApiConfig {
+  static const String backendBaseUrlDev = 'http://localhost:3000/api';
+}
+
+/// Production Configuration
+class ProdConfig extends ApiConfig {
+  static const String backendBaseUrlProd = 'https://api.petfriendly.com/v1';
+}
+
+// ========================
+// Usage Example
+// ========================
+
+/// ตัวอย่างการใช้งาน:
+/// 
+/// ```dart
+/// import 'config/api_config.dart';
+/// 
+/// // ดึง Google Places data
+/// final url = '${ApiConfig.placesNearbySearch}'
+///     '?location=$lat,$lng'
+///     '&radius=5000'
+///     '&keyword=pet+friendly'
+///     '&key=${ApiConfig.googlePlacesApiKey}';
+/// 
+/// final response = await http.get(Uri.parse(url));
+/// 
+/// // เรียก Backend API
+/// final response = await dio.get(
+///   '${ApiConfig.backendBaseUrl}/places',
+///   options: Options(headers: ApiConfig.backendHeaders),
+/// );
+/// ```
